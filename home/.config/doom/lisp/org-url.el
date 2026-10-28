@@ -47,7 +47,38 @@
              ("amp"  "&")
              ("lt"   "<")
              ("gt"   ">")))
-        (buffer-substring start (match-beginning 0)))))))
+         (buffer-substring start (match-beginning 0)))))))
+
+(defun org-url-yank-title-at-point ()
+  "Get the url title at the point in the buffer."
+  (interactive)
+  (when-let* ((url (thing-at-point 'url)) ; Used with org's provider.
+              (title (org-url-retrieve-title url)))
+    (message title)
+    (kill-new title)))
+
+;; TODO: Update description to state where it's used and how its temporarily let-bound.
+(defun org-url-title-make-link-description-fn (link description)
+  "Function used with `org-link-make-description-function' to format LINK DESCRIPTION as titles."
+  (ignore description)
+  (when-let* ((plink (url-generic-parse-url link))
+              (title (org-url-retrieve-title link))
+              (domain (concat (url-type plink) "://" (url-host plink))))
+    (if-let ((formatter (gethash domain org-url-title-formatters)))
+        (funcall formatter title) title)))
+
+;; NOTE: These two could be one command with prefix argument.
+(defun org-url-reformat-link ()
+  "Update the format of the org link at point interactively."
+  (interactive)
+  (let ((org-link-make-description-function 'org-url-title-make-link-description-fn))
+    (funcall-interactively 'org-insert-link)))
+
+(defun org-url-format-link-at-point ()
+  "Update the link description (title) at point using org-insert."
+  (interactive)
+  (let ((org-link-make-description-function 'org-url-title-make-link-description-fn))
+    (org-insert-link)))
 
 ;; TODO: Review logic of optional title.
 (defun org-url-format-link (link &optional title)
@@ -56,7 +87,7 @@
               (title (or title (org-url-retrieve-title link)))
               (domain (concat (url-type plink) "://" (url-host plink))))
     (org-link-make-string link (if-let ((formatter (gethash domain org-url-title-formatters)))
-                                  (funcall formatter title) title))))
+                                   (funcall formatter title) title))))
 
 (provide 'org-url)
 ;;; org-url.el ends here
