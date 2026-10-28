@@ -39,15 +39,18 @@
       (goto-char (point-min))
       (when-let* ((start (search-forward "<title>" nil t))
                   (end (search-forward "</title>" nil t)))
-        (replace-regexp-in-string
-         "&\\(copy\\|amp\\|lt\\|gt\\);?"
-         (lambda (m)
-           (pcase (match-string 1 m)
-             ("copy" "(c)")
-             ("amp"  "&")
-             ("lt"   "<")
-             ("gt"   ">")))
-         (buffer-substring start (match-beginning 0)))))))
+        (string-clean-whitespace
+         (replace-regexp-in-string
+          "&\\(copy\\|amp\\|ndash\\|mdash\\|lt\\|gt\\);?"
+          (lambda (m)
+            (pcase (match-string 1 m)
+              ("copy" "(c)")
+              ("amp"  "&")
+              ("ndash" "-")
+              ("mdash" "-")
+              ("lt"   "<")
+              ("gt"   ">")))
+          (buffer-substring start (match-beginning 0))))))))
 
 (defun org-url-yank-title-at-point ()
   "Get the url title at the point in the buffer."
