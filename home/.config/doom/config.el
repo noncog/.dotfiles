@@ -241,8 +241,8 @@
   :config
   (setq magit-repository-directories
         '(("~/.dotfiles" . 0)
-          ("~/development/projects" . 1) ; My projects.
-          ("~/development/source" . 1))) ; Other's code.
+          ("~/development" . 1)            ; My projects.
+          ("~/development/projects" . 1))) ; Other's code.
   ;; Load my custom commit linter.
   (require 'magit-lint))
 
@@ -253,8 +253,8 @@
         projectile-track-known-projects-automatically nil
         projectile-project-search-path
         '(("~/.dotfiles" . 0)
-          ("~/development/projects" . 1)  ; My projects.
-          ("~/development/source" . 1)))) ; Other's code.
+          ("~/development" . 1)             ; My projects.
+          ("~/development/projects" . 1)))) ; Other's code.
 
 (use-package vterm
   :defer t
