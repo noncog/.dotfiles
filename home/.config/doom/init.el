@@ -147,7 +147,7 @@
        ;;idris             ; a language you can depend on
        json                ; At least it ain't XML
        ;;janet             ; Fun fact: Janet is me!
-       java                ; the poster child for carpal tunnel syndrome
+       ;;java                ; the poster child for carpal tunnel syndrome
        javascript          ; all(hope(abandon(ye(who(enter(here))))))
        ;;julia             ; a better, faster MATLAB
        ;;kotlin            ; a better, slicker Java(Script)
@@ -170,12 +170,12 @@
        ;;qt                ; the 'cutest' gui framework ever
        ;;racket            ; a DSL for DSLs
        ;;raku              ; the artist formerly known as perl6
-       rest                ; Emacs as a REST client
+       ;;rest                ; Emacs as a REST client
        ;;rst               ; ReST in peace
        ;;(ruby +rails)     ; 1.step {|i| p "Ruby is #{i.even? ? 'love' : 'life'}"}
        ;;(rust +lsp)       ; Fe2O3.unwrap().unwrap().unwrap().unwrap()
        ;;scala             ; java, but good
-       (scheme +guile)     ; a fully conniving family of lisps
+       ;;(scheme +guile)     ; a fully conniving family of lisps
        sh                  ; she sells {ba,z,fi}sh shells on the C xor
        ;;sml
        ;;solidity          ; do you need a blockchain? No.
@@ -186,19 +186,21 @@
        ;;zig               ; C, but simpler
 
        :email
-       (mu4e +org +gmail)
+       ;; (mu4e +org +gmail)
        ;;notmuch
        ;;(wanderlust +gmail)
 
        :app
-       calendar
-       ;;emms
-       everywhere          ; *leave* Emacs!? You must be joking
-       irc                 ; how neckbeards socialize
-       (rss +org)          ; emacs as an RSS reader
+       ;; calendar
+       ;; emms
+       ;; everywhere          ; *leave* Emacs!? You must be joking
+       ;; irc                 ; how neckbeards socialize
+       ;; (rss +org)          ; emacs as an RSS reader
 
        :config
        ;;literate
        (default +bindings +smartparens))
 
-
+;; If you're a dark-mode user who suffers from the "flash of white Emacs" when
+;; you first open Emacs, uncomment this (and adjust the color as you like).
+;; (add-to-list 'initial-frame-alist '(background-color . "#000000"))
