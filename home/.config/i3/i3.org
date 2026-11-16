@@ -36,8 +36,12 @@ I use this to create a mode called "Emacs" mode that is automatically activated 
   - [[#discord][Discord]]
   - [[#spotify][Spotify]]
   - [[#rofi][Rofi]]
-  - [[#nitrogen][Nitrogen]]
   - [[#pavucontrol][Pavucontrol]]
+  - [[#i3-ipc][i3-ipc]]
+  - [[#polybar][Polybar]]
+  - [[#nm-applet][nm-applet]]
+  - [[#dunst][Dunst]]
+  - [[#nitrogen][Nitrogen]]
 - [[#tips][Tips]]
   - [[#finding-information][Finding Information]]
   - [[#terms][Terms]]
@@ -460,7 +464,7 @@ for_window [class="(?i)brave-browser" tiling] $move_to_workspace 12
 
 #+begin_src conf :noweb-ref keybinds-brave
 bindsym $mod+f $exec i3-msg [workspace="__focused__" class="(?i)brave-browser"] focus || i3-msg [workspace="12" class="(?i)brave-browser"] focus
-bindsym $mod+Shift+f $exec "flatpak run com.brave.Browser --password-store=basic"
+bindsym $mod+Shift+f $exec brave-browser
 bindsym $mod+Control+Shift+f $move_to_workspace 12
 #+end_src
 
@@ -542,16 +546,40 @@ bindsym $mod+o exec --no-startup-id rofi -show drun -show-icons
 bindsym $mod+Escape exec --no-startup-id $HOME/.config/rofi/cogmenu/cogmenu.sh
 #+end_src
 
-** Nitrogen
-
-#+begin_src conf :noweb-ref startup
-exec --no-startup-id nitrogen --restore
-#+end_src
-
 ** Pavucontrol
 
 #+begin_src conf :noweb-ref settings-pavucontrol
 for_window [class="pavucontrol"] floating toggle, resize set 50 ppt 50 ppt, move position center, sticky enable
+#+end_src
+
+** i3-ipc
+
+#+begin_src conf :noweb-ref startup
+exec --no-startup-id perl ~/.config/i3/i3-ipc.pl
+#+end_src
+
+** Polybar
+
+#+begin_src conf :noweb-ref startup
+exec --no-startup-id polybar default
+#+end_src
+
+** nm-applet
+
+#+begin_src conf :noweb-ref startup
+exec --no-startup-id nm-applet
+#+end_src
+
+** Dunst
+
+#+begin_src conf :noweb-ref startup
+exec --no-startup-id dunst
+#+end_src
+
+** Nitrogen
+
+#+begin_src conf :noweb-ref startup
+#exec --no-startup-id nitrogen --restore
 #+end_src
 
 * Tips
