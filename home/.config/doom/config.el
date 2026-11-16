@@ -141,6 +141,8 @@
 ;; Unify internal/external window management.
 ;; Allows use of same keybinds across window managers and Emacs windows.
 
+;; To change window-manager per system use something like this for each variable:
+;; (setq wm-command (system-settings-get 'wm-command))
 (use-package windman
   :config
   (setq windman-command "i3-msg "
@@ -150,6 +152,7 @@
         windman-direction-right "right"
         windman-direction-up "up"
         windman-direction-down "down")
+  ;; Window manager keybinds using super within Emacs:
   (map! "C-s-h" #'windman-resize-win-left
         "C-s-j" #'windman-resize-win-down
         "C-s-k" #'windman-resize-win-up
@@ -167,6 +170,7 @@
         "s-v" #'evil-window-vsplit
         "s-s" #'evil-window-split
         "s-Q" #'evil-quit
+        ;; Doom leader-ket window management binds to outside of Emacs.
         :leader "w h" #'windman-focus-win-left
         "w j" #'windman-focus-win-down
         "w k" #'windman-focus-win-up
