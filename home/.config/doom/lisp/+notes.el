@@ -48,7 +48,24 @@
         org-log-redeadline t                    ; Log rescheduling of deadline items.
         org-log-states-order-reversed nil       ; Log times reverse chronologically.
         org-treat-insert-todo-heading-as-state-change nil
-        org-log-done 'time))                            ; Add completion time to DONE items.
+        org-log-done 'time)                     ; Add completion time to DONE items.
+  ;; Functions
+  ;; (defun org-convert-markdown-region ()
+  ;;   "Convert the selected region from markdown to org format."
+  ;;   (interactive)
+  ;;   (when (use-region-p)
+  ;;     (let* ((current-prefix-arg '(1)))
+  ;;       (shell-command-on-region (region-beginning) (region-end) "pandoc -f markdown -t org" nil t)
+  ;;       )))
+  ;; (unless (org-region-active-p) (user-error "No active region to replace"))
+  ;; (insert
+  ;;  (org-export-string-as
+  ;;   (delete-and-extract-region (region-beginning) (region-end)) backend t))
+
+  ;; (shell-command-on-region (region-beginning) (region-end) "pandoc -f markdown -t org")
+  ;; (format "pandoc -f markdown -t org -o %s"
+  ;;         (concat (file-name-sans-extension (buffer-file-name)) ".org"))))
+  )
 
 (use-package org-id
   :defer t
