@@ -5,7 +5,7 @@
   :defer t
   :config
   (setq agent-shell-preferred-agent-config (agent-shell-opencode-make-agent-config)
-        agent-shell-opencode-default-model-id "llama.cpp/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M"
+        agent-shell-opencode-default-model-id "llamacpp/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M"
         agent-shell-opencode-default-session-mode-id "plan")
   ;; Fix: Tighten agent-shell subdirectory creation from polluting entire drive when project can't be detected.
   (defun my/agent-shell-dot-subdir (subdir)
@@ -28,11 +28,11 @@
           (let ((dir (file-name-as-directory (expand-file-name base))))
             (when (string-prefix-p dir cwd-trimmed)
               (throw 'found (expand-file-name (format ".agent-shell/%s" subdir) cwd)))))
-      fallback)))
+        fallback)))
 
   ;; Update timestamp to use better one.
   (defun my/agent-shell--default-transcript-file-path ()
-  "Generate a transcript file path in for agent-shell."
+    "Generate a transcript file path in for agent-shell."
     (let* ((dir (agent-shell--dot-subdir "transcripts"))
            ;; TODO: Use fref, denote, org-id, etc. add variables to control timestamp.
            (filename (format-time-string "%Y%m%dT%H%M%S"))
