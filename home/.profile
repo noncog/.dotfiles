@@ -41,6 +41,10 @@ if [ -d "$HOME" ]; then
                     for dir in "${HOMEBREW_PREFIX}/opt/"*"/libexec/gnuman"; do export MANPATH="$dir:$MANPATH"; done
                     for dir in "${HOMEBREW_PREFIX}/opt/"*"/share/man/man1"; do export MANPATH="$dir:$MANPATH"; done
                     unset dir
+
+                    # Add man-db separately to the front of the path which doesn't follow the above conventions.
+                    export PATH="${HOMEBREW_PREFIX}/opt/man-db/libexec/bin:$PATH"
+                    export MANPATH="${HOMEBREW_PREFIX}/opt/man-db/libexec/man:$MANPATH"
                 fi
                 ;;
         esac
