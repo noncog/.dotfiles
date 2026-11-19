@@ -67,8 +67,10 @@
 (use-package display-line-numbers
   :defer t
   :config
-  (setq display-line-numbers-type 'visual
-        display-line-numbers-grow-only t)
+  (setq display-line-numbers-type 'visual     ; Performance:
+        display-line-numbers-width 3          ; Set minimum to start with.
+        display-line-numbers-grow-only nil    ; Avoid pre-command-hook for width change.
+        display-line-numbers-width-start nil) ; Avoid initial buffer scan for minimum width.
   (add-hook 'org-mode-hook #'doom-disable-line-numbers-h))
 
 ;; Cursor
