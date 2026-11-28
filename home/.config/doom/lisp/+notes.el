@@ -35,7 +35,6 @@
         org-return-follows-link t               ; Allow return to open links.
         org-insert-heading-respect-content nil  ; Insert heading here, not at end of list. TODO: Investigate
         org-use-fast-todo-selection 'auto)      ; Method to select TODO heading keywords.
-  ;; org-allow-promoting-top-level-subtree ; TODO: Investigate
   ;; Task Management
   (setq org-todo-keywords                       ; Only use sequence to denote state that
         '((sequence "TODO(t)" "|" "DONE(d!)"))  ; requires progress. Either do or done.
@@ -48,24 +47,7 @@
         org-log-redeadline t                    ; Log rescheduling of deadline items.
         org-log-states-order-reversed nil       ; Log times reverse chronologically.
         org-treat-insert-todo-heading-as-state-change nil
-        org-log-done 'time)                     ; Add completion time to DONE items.
-  ;; Functions
-  ;; (defun org-convert-markdown-region ()
-  ;;   "Convert the selected region from markdown to org format."
-  ;;   (interactive)
-  ;;   (when (use-region-p)
-  ;;     (let* ((current-prefix-arg '(1)))
-  ;;       (shell-command-on-region (region-beginning) (region-end) "pandoc -f markdown -t org" nil t)
-  ;;       )))
-  ;; (unless (org-region-active-p) (user-error "No active region to replace"))
-  ;; (insert
-  ;;  (org-export-string-as
-  ;;   (delete-and-extract-region (region-beginning) (region-end)) backend t))
-
-  ;; (shell-command-on-region (region-beginning) (region-end) "pandoc -f markdown -t org")
-  ;; (format "pandoc -f markdown -t org -o %s"
-  ;;         (concat (file-name-sans-extension (buffer-file-name)) ".org"))))
-  )
+        org-log-done 'time))                    ; Add completion time to DONE items.
 
 (use-package org-id
   :defer t
@@ -76,11 +58,11 @@
     (interactive)
     (insert (format-time-string org-id-ts-format)))
 
-  ;; Automatically assign new TODO headings an org-id.
   (defun +org-add-id-to-new-todo-headings ()
     "Add an org-id to a heading when it becomes a TODO heading for the first time."
     (when (and org-state (not (member org-state org-done-keywords)))
       (org-id-get-create)))
+
   (add-hook 'org-after-todo-state-change-hook #'+org-add-id-to-new-todo-headings)
 
   ;; Configure
