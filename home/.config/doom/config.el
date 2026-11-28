@@ -270,17 +270,29 @@
           ("~/development" . 1)             ; My projects.
           ("~/development/projects" . 1)))) ; Other's code.
 
-(use-package vterm
+(use-package ghostel
   :defer t
   :init
   ;; Update Bash version on macOS if available.
   (when (and (featurep :system 'macos)
              (file-exists-p "/opt/homebrew/bin/bash"))
-    (setq vterm-shell "/opt/homebrew/bin/bash"))
+    (setq ghostel-shell "/opt/homebrew/bin/bash")))
+
+(use-package evil-ghostel
+  :defer t
   :config
   ;; Keybinds
-  ;; - Fix M-backspace keybind on macOS.
-  (evil-define-key* 'insert vterm-mode-map (kbd "<M-backspace>") #'vterm-send-meta-backspace))
+  ;; - Fix M-backspace keybind on macOS. Doom binds [M-backspace] to
+  ;;   `backward-kill-word' in the global insert state map, which shadows
+  ;;   ghostel's own binding. Evil minor-mode state maps take precedence.
+  (defun +ghostel/send-meta-backspace ()
+    "Send M-DEL to the terminal (readline `backward-kill-word')."
+    (interactive)
+    (if (evil-ghostel--terminal-live-p)
+        (ghostel-send-key "backspace" "meta")
+      (call-interactively #'backward-kill-word)))
+  (evil-define-key* 'insert evil-ghostel-mode-map
+    [M-backspace] #'+ghostel/send-meta-backspace))
 
 (use-package sh-script
   :defer t
