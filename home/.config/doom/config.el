@@ -42,7 +42,15 @@
     (setq shell-file-name "/opt/homebrew/bin/bash"))
   ;; Setup the frame for rounded corners with no title, if available.
   (when (>= emacs-major-version 29)
-    (add-to-list 'default-frame-alist '(undecorated-round . t))))
+    (add-to-list 'default-frame-alist '(undecorated-round . t)))
+  ;; Reuse existing GUI frames for `emacsclient -r' (org-protocol links
+  ;; from emacs-plus' Emacs Client.app). emacsclient asks for display "ns",
+  ;; but GUI frames report the hostname, so server.el would create a new
+  ;; frame per-reqeust.
+  (after! server
+    (define-advice server--on-display-p (:around (fn frame display) ns-any)
+      (or (funcall fn frame display)
+          (and (equal display "ns") (eq (framep frame) 'ns))))))
 
 ;;; Interface
 
